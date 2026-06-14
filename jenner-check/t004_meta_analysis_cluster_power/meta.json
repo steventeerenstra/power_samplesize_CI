@@ -1,0 +1,8 @@
+{
+  "bundle": "t004_meta_analysis_cluster_power",
+  "source_file": "programs/diff_proportiop_before_after_varying_over_clusters_with_varyingclustersize.sas",
+  "source_blob_sha": "5f2ccae6c351a59d6be4c1062fe7a8c2c50fc5ea",
+  "source_commit": "806a27f6477ee10f480271cce8057f2c24a8dd16",
+  "tier": "real_data",
+  "notes": "Power for a before/after difference-in-proportions design across countries with varying cluster sizes. PROC ODSTEXT assumptions block, an inline DATALINES table of country averages, a deterministic RAND('integer'/'uniform') draw seeded with streaminit(37) to generate example clusters, then an inverse-variance meta-analysis (RETAIN running sums) yielding PROBNORM power, displayed with PROC SORT + PROC PRINT BY. Shipped verbatim; autoexec adds options obs=100. Deterministic (16 generated cluster rows)."
+}

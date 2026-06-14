@@ -1,0 +1,12 @@
+{
+  "_captured_at": "2026-06-14T10:39:00Z",
+  "_captured_run_id": "r_019ec5b664d07342a38b57c0432c2a72",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote power_equivalence (1 rows, 11 columns).",
+    "NOTE: PROC PRINT completed: 1 observations printed, 11 variables"
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}
