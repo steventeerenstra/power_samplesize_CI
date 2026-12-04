@@ -1,0 +1,8 @@
+{
+  "bundle": "t002_macro_clopperpearson_samplesize",
+  "source_file": "power_ExactBinomialTest.sas",
+  "source_blob_sha": "2eadd3f8224f025a7f630e1da67f5b209cdded47",
+  "source_commit": "806a27f6477ee10f480271cce8057f2c24a8dd16",
+  "tier": "real_data",
+  "notes": "Exercises the %clopperpearson macro (Clopper-Pearson exact binomial CI via BETAINV) plus the sample-size search using PROBBNML. Ships the macro definition and both active DATA-step callers verbatim; the commented-out alternative block was dropped as dead code. Self-contained, deterministic. autoexec only adds options obs=100. Solves n=80,events=24 -> power 0.808."
+}

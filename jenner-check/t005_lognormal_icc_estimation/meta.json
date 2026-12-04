@@ -1,0 +1,8 @@
+{
+  "bundle": "t005_lognormal_icc_estimation",
+  "source_file": "programs/lognormal.sas",
+  "source_blob_sha": "f93a4b80961776401dd460a5fa86cfd409521515",
+  "source_commit": "806a27f6477ee10f480271cce8057f2c24a8dd16",
+  "tier": "real_data",
+  "notes": "ICC-from-summary-statistics portion of lognormal.sas (lines 1-59). Derives log-scale mean and SD per cluster from the reported median/Q1/Q3 via PROBIT-quantile spacing, then PROC MEANS output= with var(mean)=between_sd2 mean(sd2)=within_sd2 to split between- and within-cluster variance, and a final DATA step forming the intracluster correlation. PROC ODSTEXT narrates the result with PUT(). DATALINES verbatim from the source; only the trailing PROC TABULATE traffic-light table and its bracketed style override were left out of this bundle. autoexec adds options obs=100. Deterministic."
+}

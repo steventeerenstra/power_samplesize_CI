@@ -1,0 +1,8 @@
+{
+  "bundle": "t001_bioequivalence_singlesequence",
+  "source_file": "bioequivalence/bioequivalence_singlesequence.sas",
+  "source_blob_sha": "0bb529534feffc1fbee392fa9457eb20985d18f3",
+  "source_commit": "806a27f6477ee10f480271cce8057f2c24a8dd16",
+  "tier": "real_data",
+  "notes": "Sample-size/power calc for log-normal PK bioequivalence trials. Pure DATA step using PROBT and TINV against the upper/lower equivalence margins, then PROC PRINT. Fully self-contained (literal parameters, no external data). Shipped verbatim; only autoexec adds options obs=100. Power result 0.781."
+}

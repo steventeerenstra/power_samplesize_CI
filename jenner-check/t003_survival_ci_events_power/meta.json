@@ -1,0 +1,8 @@
+{
+  "bundle": "t003_survival_ci_events_power",
+  "source_file": "programs/Survival_CI_ExpectedNoEvents_Power_Samplesize.sas",
+  "source_blob_sha": "be220d152a552f6dc4e4c4b6a4a699e7bc99e998",
+  "source_commit": "806a27f6477ee10f480271cce8057f2c24a8dd16",
+  "tier": "real_data",
+  "notes": "Survival-trial precision, expected-events, power, and number-of-events-needed calculations under the Cox proportional-hazards / exponential-survival model. Sequence of independent DATA steps (PROBNORM, PROBIT, LOG, EXP) with two inline DATALINES scenario tables, each followed by PROC PRINT. Shipped verbatim; autoexec only adds options obs=100. Deterministic."
+}
