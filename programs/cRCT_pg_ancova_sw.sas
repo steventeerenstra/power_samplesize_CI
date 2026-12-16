@@ -1,6 +1,4 @@
-/*
-title "RCT on difference score";
-footnote "QoR";
+title "individual RCT with contamination";
 data rct; 
 alpha=0.05; power=0.8;mcid=6;
 do SD=26; 
@@ -15,43 +13,7 @@ run;
 proc print;run; 
 
 
-title "parallel group cluster RCT on difference score";
-data clus_rct; 
-alpha=0.05; delta=6;SD=26; 
-do n_clus=8;
-do clussize=360, 480; 
-do rho=0.01, 0.02,0.05;
-total_clus=2*n_clus;
-se2=   2*SD**2 *(1+(clussize-1)*rho)/(clussize) * 1/n_clus;
-powert=probt( delta/sqrt(se2) - tinv(1-alpha/2,2*n_clus-2 ), 2*n_clus-2 ) ; 
-*powerz=probnorm( delta/sqrt(se2) - probit(1-alpha/2)) ; 
-output;
-end; end;end;
-run;
-
-proc sort data=clus_rct; by alpha delta SD;  
-proc print noobs;by alpha delta sd; var clussize rho total_clus powert; run;
-
-***;
-title "parallel group cluster RCT on difference score";
-data clus_rct; 
-alpha=0.05; delta=6;SD=26; 
-do n_clus=8;
-do clussize=360, 480; 
-do rho=0.01, 0.02,0.05;
-total_clus=2*n_clus;
-se2=   2*SD**2 *(1+(clussize-1)*rho)/(clussize) * 1/n_clus;
-powert=probt( delta/sqrt(se2) - tinv(1-alpha/2,2*n_clus-2 ), 2*n_clus-2 ) ; 
-*powerz=probnorm( delta/sqrt(se2) - probit(1-alpha/2)) ; 
-output;
-end; end;end;
-run;
-
-proc sort data=clus_rct; by alpha delta SD;  
-proc print noobs;by alpha delta sd; var clussize rho total_clus powert; run;
-
-*/
-***************************************lower sample size*******************************************;
+**************************************************;
 
 title "parallel group cluster RCT ";
 data cRCT_parallel; 
