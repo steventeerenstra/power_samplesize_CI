@@ -55,7 +55,7 @@ total_clus=n_clus0 + n_clus1;
 DE_clus=1+(clussize-1)*ICC; *design effect due to clustering;
 r=r_clus*(clussize*ICC)/DE_clus + r_subj*(1-ICC)/DE_clus; * correlation of clusteraverages;
 se2=(1-r**2) * DE_clus * SD**2 * (1/clussize) *(1/n_clus0 + 1/n_clus1);
-df=total_clus*2 - 2 -1; * number of cluster periods minus number of periods minus 1, as inhttps://clusterrcts.shinyapps.io/rshinyapp/;
+df=total_clus*2 - 2 -1; * number of cluster periods minus number of periods minus 1, as in https://clusterrcts.shinyapps.io/rshinyapp/;
 powert=probt( delta/se - tinv(1-alpha/2,df), df) ; 
 powerz=probnorm(delta/se - probit(1-alpha/2));
 output;
@@ -65,3 +65,7 @@ run;
 proc sort data=cRCT_ancova; by alpha delta SD clussize;  
 proc print noobs;by alpha delta sd; var clussize r_clus ICC total_clus powert ; run;
 ods rtf close;
+
+
+
+***** still to do: standard SW design in line with  https://clusterrcts.shinyapps.io/rshinyapp/;
