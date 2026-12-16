@@ -1,3 +1,4 @@
+* may add an analysis with proc mixed, although mixed with reml is equivalent to glimmix with rspl;
 
 *path to executing program;
 %macro ExecPrg;
