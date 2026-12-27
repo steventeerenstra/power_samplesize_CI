@@ -1,4 +1,3 @@
-* may add an analysis with proc mixed, although mixed with reml is equivalent to glimmix with rspl;
 
 *path to executing program;
 %macro ExecPrg;
@@ -334,11 +333,11 @@ options nonotes;
 ************************************************************************************************************;
 ********** common to all designs **********************************************************************;
 ************************************************************************************************************;
-%let n_time_effects=30;
+%let n_time_effects=25;
 data data_time_effects; 
 array time_effect{&n_time_effects} time_effect1-time_effect&n_time_effects; 
-do i=1 to &n_time_effects; time_effect{i}= 0; *0.01 + (i-1)*( 0.01 )/ 10; *exp(0.01)=1.01, so 1% change per year;
-* drift due to time  with +1% over 10 years;
+* drift due to time:  +0.01 per period,  on the link scale (eg. log scale if link=log);
+do i=1 to &n_time_effects; time_effect{i}= 0.01 + (i-1)*( 0.01 )/ 10; 
 end;run;
 
 options cpucount=actual; * use all cpu cores;
@@ -574,8 +573,8 @@ missing=0; * no missings;
 %let n_time_effects=25;
 data data_time_effects; 
 array time_effect{&n_time_effects} time_effect1-time_effect&n_time_effects; 
-do i=1 to &n_time_effects; time_effect{i}= 0.01 + (i-1)*( 0.01 )/ 10; *exp(0.01)=1.01, so 1% change per year;
-* drift due to time  with +1% over 10 years;
+* drift due to time:  +0.01 per period,  on the link scale (eg. log scale if link=log);
+do i=1 to &n_time_effects; time_effect{i}= 0.01 + (i-1)*( 0.01 )/ 10; 
 end;run;
 * normally distributed data ;
 %macro data_H0(); * data generation depending on time_effect{time} and random effect of cluster: random_c;
@@ -605,59 +604,8 @@ glimmix_fe_re=%str(class time; model outcome= trt time /dist=normal link=identit
 data &ds_out; set _out: ;run;
 %mend analyze_repmeas;
 
-************************************************************************************************************;
-********* cluster parallel group design: normally distributed data  *********** ****************************;
-************************************************************************************************************;
 
-/*  
-i i i i i i i i i i i i i i i ...
-i i i i i i i i i i i i i i i ...
-...
-i i i i i i i i i i i i i i i ...
-i i i i i i i i i i i i i i i ...
-C C C C C C C C C C C C C C C ...
-C C C C C C C C C C C C C C C ...
-...
-C C C C C C C C C C C C C C C ...
-C C C C C C C C C C C C C C C ...
-*/
-*** design *****;
-%macro missing_ClusterTimeTrt();
-missing=0; * no missings;
-%mend;
-%let n_time_effects=25;
-data data_time_effects; 
-array time_effect{&n_time_effects} time_effect1-time_effect&n_time_effects; 
-do i=1 to &n_time_effects; time_effect{i}= 0.01 + (i-1)*( 0.01 )/ 10; *exp(0.01)=1.01, so 1% change per year;
-* drift due to time  with +1% over 10 years;
-end;run;
-* normally distributed data ;
-%macro data_H0(); * data generation depending on time_effect{time} and random effect of cluster: random_c;
-mean=time_effect{time}+random_c; 
-sd=&sd; 
-outcome= rand('normal',mean,sd);
-%mend;
-%macro data_H1(); * data generation depending on time_effect{time} and random effect of cluster: random_c;	
-mean=time_effect{time}+random_c+trt*&delta_trt; 
-sd=&sd; 
-outcome= rand('normal',mean,sd);
-%mend;		
 
-* analyses; 
-%macro analyze_repmeas(ds_in=, ds_out=, sim_parameters=%str(;) );
-* determines which analysis/es are done;
-* analysis_parameters should at least contain the variable *analysis*, which should have equal length;
-* time as continuous;
-%glimmix_repmeas(ds_in=&ds_in, ds_out=_out1, sim_parameters=&sim_parameters, alpha=0.05,
-proc_options=%str(method=laplace),  analysis_parameters=%str(analysis="glimmix time continuous ";),
-glimmix_fe_re=%str(model outcome= trt time /dist=normal link=identity solution cl; random intercept /subject=cluster;) );
-***time as class;
-%glimmix_repmeas(ds_in=&ds_in, ds_out=_out2, sim_parameters=&sim_parameters, alpha=0.05,
-proc_options=%str(method=laplace),  analysis_parameters=%str(analysis="glimmix time categorical";),
-glimmix_fe_re=%str(class time; model outcome= trt time /dist=normal link=identity solution cl; random intercept /subject=cluster;) );
-* combine the output dataset with summaries; 
-data &ds_out; set _out1 _out2: ;run;
-%mend analyze_repmeas;
 *********** 10 vs 10 clusters with 24 months inclusion ****************************;
 /* 
 i: 3 x
