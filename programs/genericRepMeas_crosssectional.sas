@@ -270,8 +270,8 @@ time effects:
 	do i=1 to &n_time_effects; time_effect{i}= 0; *0.01 + (i-1)*( 0.01 )/ 10; *exp(0.01)=1.01, so 1% change per year;
 	* drift due to time  with +1% over 10 years;
 	end;run;
-%data_H0(); * build outcome under H0 based on cluster, time, (not: trt) random_c, random_ct;
-%data_H1(); * build outcome under H0 based on cluster, time, trt, random_c, random_ct;
+%data_H0(); * build outcome under H0 based on cluster, time, (not: trt) random_c, random_ct, time_effect1-...;
+%data_H1(); * build outcome under H0 based on cluster, time, trt, random_c, random_ct, time_effect1-...;
 
 
 Analyses models to be done; 
