@@ -63,12 +63,13 @@ do sim=&sim_start to &sim_end;
 		random_ct=sqrt(sigma2_ct)*rand('normal');	
 			time_class=time; * class variable to indicate random time effect;	
 			* treatment indicator in stepped wedge design;
-			%trt_clusterTime(); * code to set the variable trt depending on cluster, time;
+			%trt_clusterTime(); * code to set the variable trt depending on variables cluster, time;
 			%clussize_ClusterTimeTrt(); *code for setting the variable clussize depending on cluster, time,trt, possibly if time varying;
 			%missing_ClusterTimeTrt(); * code to setting the variable missing depending on cluster, time, trt` (e.g. implementation periods);  
 			do subject=1 to clussize;
 				if missing=0 then 
-				do; * build outcome separate records for H0 and H1, one for each subjects in a cluster-time;
+				do; * build separate records for outcomes under H0 and H1, one for each subjects in a cluster-time;
+					* depending on variables trt, time using random_c, random_ct;  
 					hypo=0; %data_H0(); output;
 					hypo=1; %data_H1(); output;
 				end; 
