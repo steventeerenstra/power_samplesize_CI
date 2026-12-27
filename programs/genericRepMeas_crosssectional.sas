@@ -258,7 +258,7 @@ data _null_;datetime = put(datetime(), datetime19.);call symput('datetime',datet
 *** for each simulation to specify before calling %sim_cluster_repmeas ************************;
 Design:
 %trt_clusterTime();	*variable trt based on variables time and cluster (=1, .., total number of clusters); 
-				    * example: if total number of clusters is 10 then trt=(cluster > 5); 
+				    * example if total number of clusters is 10:  trt=(cluster > 5); 
 %missing_ClusterTimeTrt(); *variable missing (=0 or =1) based on cluster, time, trt;
 %clussize_ClusterTimeTrt(); *variable clussize (=1,2,3...)  based on cluster, time, trt;
 
