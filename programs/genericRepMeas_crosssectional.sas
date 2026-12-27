@@ -607,7 +607,7 @@ glimmix_fe_re=%str(model outcome= trt time /dist=normal link=identity solution c
 proc_options=%str(method=laplace),  analysis_parameters=%str(analysis="glimmix time categorical";),
 glimmix_fe_re=%str(class time; model outcome= trt time /dist=normal link=identity solution cl; random intercept /subject=cluster;) );
 * combine the output dataset with summaries; 
-data &ds_out; set _out: ;run;
+data &ds_out; set _out1 _out2 ;run; *not use  "_out:" to avoid all kind of datasets with _out.. to be combined;  
 %mend analyze_repmeas;
 
 
