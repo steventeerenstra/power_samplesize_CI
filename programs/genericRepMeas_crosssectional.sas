@@ -622,7 +622,7 @@ C: 3 x
 *code to define "trt" depending on "cluster","time";
 trt=(cluster le 3);
 %mend;
-****  20 clusters, ratio 9.1 vs 10.1 (gestorven), SD=0.9 (IQR from 5.6 to 18.8 in control condition) , ICC=0.05 ***;
+****  6 clusters, ratio 9.1 vs 10.1 (gestorven), SD=0.9 (IQR from 5.6 to 18.8 in control condition) , ICC=0.05 ***;
 
 %let sd=0.9; %let sd_c=%sysfunc(putn(&sd,4.2));%let sd_char=%sysfunc(compress(&sd_c,'.')); *%put &sd_char;
 %let icc=0.05; %let icc_c=%sysfunc(putn(&icc,4.2));%let icc_char=%sysfunc(compress(&icc_c,'.'));*%put &icc_char;
@@ -656,4 +656,3 @@ proc freq data=_outcomes; where sim=&first_available_sim and hypo=0;table cluste
 proc print data=dir.&scenario._;var analysis hypo n_sim n_clus n_rep sim noconv sigma2_c delta_trt trt_est var_trt_est  trt_reject ; run;
 /* proc sgpanel data=dir.&scenario; by analysis; panelby hypo; histogram trt_est;density trt_est;run; */
 
-proc print data=_analyses_re; where sim=1;run;
