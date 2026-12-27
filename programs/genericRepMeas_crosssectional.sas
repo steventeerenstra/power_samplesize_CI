@@ -318,7 +318,7 @@ proc print data=dir.&scenario._;var analysis hypo n_sim n_clus n_rep sim noconv 
 
 
 
-x ' cd C:\Users\steer\Nextcloud\sync\Actief\261019 Marit van Wegen'; *framework and NextCloud;
+x ' cd C:\Users\steer\Nextcloud\sync\Actief'; *framework and NextCloud;
 libname dir "." filelockwait=5;; * for saving some files with some extended time to avoid 'data is locked errors';
 footnote6 "executing program: %ExecPrg";
 
